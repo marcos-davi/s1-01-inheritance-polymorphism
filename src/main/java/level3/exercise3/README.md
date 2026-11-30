@@ -39,11 +39,11 @@ La aplicación debe dividirse estrictamente en tres capas independientes:
 Cada subclase debe:
 * Declarar todos los importes, recargos y días como constantes `private static final`.
 * Invocar `setShippingCost(calculateShippingCost())` y `setEstimatedDays(calculateEstimatedDays())` dentro de su constructor.
-* Comparar los `String` con `equalsIgnoreCase` colocando el literal delante (ej. `"International".equalsIgnoreCase(zone)`).
+* Comparar los `String` con `equalsIgnoreCase` colocando el literal delante (ej. `"International".equalsIgnoreCase(weightCategory)`).
 
 | Subclase                | Atributos propios (`private final`)                     | Coste base (`€`) | Recargos de coste (`€`)                                                              | Días base | Ajuste de días                             |
 |:------------------------|:--------------------------------------------------------|:----------------:|:-------------------------------------------------------------------------------------|:---------:|:-------------------------------------------|
-| **`StandardParcel`**    | `zone` (`String`), `isFragile` (`boolean`)              |      `12.0`      | `+8.0` si `zone` es `"International"`; `+5.0` si `isFragile` es `true`               |    `3`    | `+4` si `zone` es `"International"`        |
+| **`StandardParcel`**    | `weightCategory` (`String`), `isFragile` (`boolean`)              |      `12.0`      | `+8.0` si `weightCategory` es `"International"`; `+5.0` si `isFragile` es `true`               |    `3`    | `+4` si `weightCategory` es `"International"`        |
 | **`ExpressEnvelope`**   | `city` (`String`), `urgentMorning` (`boolean`)          |      `18.0`      | `+10.0` si `city` es `"Madrid"` o `"Barcelona"`; `+7.0` si `urgentMorning` es `true` |    `1`    | `0` (sin cambios)                          |
 | **`RefrigeratedCargo`** | `cargoType` (`String`), `deepFreeze` (`boolean`)        |      `95.0`      | `+40.0` si `cargoType` es `"Pharma"`; `+25.0` si `deepFreeze` es `true`              |    `2`    | `+1` si `deepFreeze` es `true`             |
 | **`HeavyPallet`**       | `weightCategory` (`String`)                             |     `140.0`      | `+65.0` si `weightCategory` es `"Overweight"`                                        |    `4`    | `+2` si `weightCategory` es `"Overweight"` |

@@ -1,4 +1,35 @@
 package level3.exercise3;
 
-public class VehicleTransport {
+public class VehicleTransport extends Shipment{
+    private final String vehicleType;
+    private final boolean enclosedTrailer;
+
+    public VehicleTransport(String tackingCode, String vehicleType, boolean enclosedTrailer) {
+        super(tackingCode);
+        this.vehicleType = vehicleType;
+        this.enclosedTrailer = enclosedTrailer;
+        this.setEstimatedDay(calculateEstimatedDays());
+        this.setShippingCost(calculateShippingCost());
+    }
+
+    @Override
+    public double calculateShippingCost() {
+        double totalCost = 250.0;
+        if("Luxury".equalsIgnoreCase(vehicleType)){
+            totalCost += 90.0;
+        }
+        if(enclosedTrailer){
+            totalCost += 60.0;
+        }
+        return totalCost;
+    }
+
+    @Override
+    public int calculateEstimatedDays() {
+        int totalDays = 5;
+        if(enclosedTrailer){
+            totalDays -= 1;
+        }
+        return totalDays;
+    }
 }
