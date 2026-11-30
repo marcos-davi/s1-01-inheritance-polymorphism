@@ -1,5 +1,6 @@
 package level3.exercise2;
 
+import java.util.List;
 import java.util.Scanner;
 
 public class Main {
@@ -29,29 +30,86 @@ public class Main {
     }
 
     private static void handleCalculateRepairTotalCost(Scanner scanner, ServiceCenterManager manager) {
-        System.out.println("Main.handleCalculateRepairTotalCost");
+        String employeeId = readEmployeeId(scanner);
+        if (employeeId == null) return;
+        String ticketCode = readTicketCode(scanner);
+        if (ticketCode == null) {
+            return;
+        }
+        double totalRepairCost = manager.calculateOrderCost(employeeId, ticketCode);
+        if (totalRepairCost < 0) {
+            System.out.println("Error: Technician or order not found.");
+        } else {
+
+            System.out.println("Total cost is: " + totalRepairCost + " euros");
+        }
     }
 
     private static void handleCalculateRepairWarranty(Scanner scanner, ServiceCenterManager manager) {
-        System.out.println("Main.handleCalculateRepairWarranty");
+        String employeeId = readEmployeeId(scanner);
+        if (employeeId == null) return;
+        String ticketCode = readTicketCode(scanner);
+        if (ticketCode == null) {
+            return;
+        }
+        int totalRepairWarranty = manager.calculateOrderWarranty(employeeId, ticketCode);
+        if (totalRepairWarranty < 0) {
+            System.out.println("Error: Technician or order not found.");
+        } else {
+
+            System.out.println("Total warranty is: " + totalRepairWarranty + " months");
+        }
+
     }
 
     private static void handleShowAllRepairOrdersByTechnician(Scanner scanner, ServiceCenterManager manager) {
-        System.out.println("Main.handleShowAllRepairOrdersByTechnician");
+        String employeeId = readEmployeeId(scanner);
+        if (employeeId == null) {
+            return;
+        }
+
+        List<RepairOrder> orders = manager.getOrdersByTechnician(employeeId);
+        if (orders == null) {
+            System.out.println("Error: Technician not found.");
+            return;
+        }
+        if (orders.isEmpty()) {
+            System.out.println("This technician has no assigned repair orders.");
+            return;
+        }
+
+        System.out.println("\n--- ASSIGNED REPAIR ORDERS ---");
+        for (RepairOrder order : orders) {
+            System.out.printf("Ticket: %s | Type: %s | Warranty: %d months | Cost: %.2f €%n",
+                    order.getTicketCode(),
+                    order.getClass().getSimpleName(),
+                    order.getWarrantyMonths(),
+                    order.getTotalCost());
+        }
     }
 
     private static void handleRemoveRepairOrder(Scanner scanner, ServiceCenterManager manager) {
-        System.out.println("Main.handleRemoveRepairOrder");
+        String employeeId = readEmployeeId(scanner);
+        if (employeeId == null) return;
+        if (!manager.hasTechnician(employeeId)) {
+            System.out.println("Error: Technician not found.");
+            return;
+        }
+
+        String ticketCode = readTicketCode(scanner);
+        if (ticketCode == null) return;
+
+
+        if (manager.removeOrderFromTechnician(employeeId, ticketCode)) {
+            System.out.println("Order removed successfully.");
+        } else {
+            System.out.println("Error: No repair order found with that ticket code.");
+        }
     }
 
     private static void handleAssignRepairOrderTechnician(Scanner scanner, ServiceCenterManager manager) {
-        System.out.println("Enter the employee's id: ");
-        String employeeId = scanner.nextLine().trim();
-
-        if (employeeId.isEmpty()) {
-            System.out.println("Error: Employee Id cannot be empty.");
-            return;
-        }
+        String employeeId = readEmployeeId(scanner);
+        if (employeeId == null) return;
         if (!manager.hasTechnician(employeeId)) {
             System.out.println("Error: There is no Employee with this id.");
             return;
@@ -63,6 +121,9 @@ public class Main {
         System.out.println("4. Smartwatch Repair");
         System.out.println("5. Tablet Repair");
         int option = readInt(scanner, "Choose a repair type: ");
+        if (option < 1 || option > 5) {
+            return;
+        }
         RepairOrder order = null;
         String ticketCode = readTicketCode(scanner);
         if (ticketCode == null) return;
@@ -114,8 +175,38 @@ public class Main {
         }
     }
 
+    private static void handleRemoveTechnician(Scanner scanner, ServiceCenterManager manager) {
+        String employeeId = readEmployeeId(scanner);
+        if (employeeId == null) return;
+
+        if (manager.removeTechnician(employeeId)) {
+            System.out.println("Technician removed successfully.");
+        } else {
+            System.out.println("Error: There is not a technician with that Id.");
+        }
+    }
+
+    private static void handleRegisterTechnician(Scanner scanner, ServiceCenterManager manager) {
+        String name = readRequiredInput(scanner, "Enter the technician's name: ", "Name");
+        if (name == null) return;
+
+        String employeeId = readEmployeeId(scanner);
+        if (employeeId == null) return;
+
+        if (manager.addTechnician(name, employeeId)) {
+            System.out.println("Technician added successfully.");
+        } else {
+            System.out.println("Error: A technician with that Id already exists.");
+        }
+    }
+
     private static String readTicketCode(Scanner scanner) {
         return readRequiredInput(scanner, "Enter the ticket code: ", "Ticket code");
+    }
+
+    private static String readEmployeeId(Scanner scanner) {
+        return readRequiredInput(scanner, "Enter the employee's id: ", "Employee Id");
+
     }
 
     private static String readRequiredInput(Scanner scanner, String prompt, String fieldName) {
@@ -126,41 +217,6 @@ public class Main {
             return null;
         }
         return value;
-    }
-
-    private static void handleRemoveTechnician(Scanner scanner, ServiceCenterManager manager) {
-        System.out.println("Enter the employee's id: ");
-        String employeeId = scanner.nextLine().trim();
-
-        if (employeeId.isEmpty()) {
-            System.out.println("Error: Employee Id cannot be empty.");
-            return;
-        }
-
-        if (manager.removeTechnician(employeeId)) {
-            System.out.println("Technician removed successfully.");
-        } else {
-            System.out.println("Error: There is not a technician with that Id.");
-
-        }
-    }
-
-    private static void handleRegisterTechnician(Scanner scanner, ServiceCenterManager manager) {
-        System.out.println("Enter the technician's name: ");
-        String name = scanner.nextLine().trim();
-
-        System.out.println("Enter the employee's id: ");
-        String employeeId = scanner.nextLine().trim();
-
-        if (name.isEmpty() || employeeId.isEmpty()) {
-            System.out.println("Error: Name and employee Id cannot be empty.");
-            return;
-        }
-        if (manager.addTechnician(name, employeeId)) {
-            System.out.println("Technician added successfully.");
-        } else {
-            System.out.println("Error: A technician with that Id already exists.");
-        }
     }
 
     private static void printMenu() {
