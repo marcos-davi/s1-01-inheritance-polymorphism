@@ -1,140 +1,131 @@
-# S1.01 — Java Inheritance & Polymorphism (`s1-01-inheritance-polymorphism`)
+# S1.01 - Java Inheritance & Polymorphism
 
-A progressive Java Object-Oriented Programming (OOP) project structured across three difficulty levels. It demonstrates core architectural principles—encapsulation, inheritance, abstraction, JVM memory modifiers (`static` / `final`), interface segregation, runtime polymorphism, and separation of concerns—culminating in a console-based **Sports Newsroom Management System**.
+Progressive Java OOP project organized in three levels. It covers encapsulation, inheritance, abstract classes, `static` / `final`, interfaces, runtime polymorphism and layered architecture (domain / business logic / console UI).
 
----
+## Technologies
+
+- **Language:** Java 17+ (uses `switch` arrow expressions and pattern matching)
+- **Build tool:** Apache Maven
+- **IDE:** IntelliJ IDEA
+- **Version control:** Git & GitHub (Conventional Commits)
 
 ## Project Structure
 
 ```text
 s1-01-inheritance-polymorphism/
+├── pom.xml
 ├── README.md
-└── src/
-    └── main/
-        └── java/
-            ├── level1/
-            │   ├── exercise1/        # Abstract classes, single inheritance & method overriding (Instruments)
-            │   └── exercise2/        # JVM class loading lifecycle: static vs. final (Car)
-            ├── level2/
-            │   └── exercise1/        # Multiple interface implementation & IS-A vs. CAN-DO (SmartPhone)
-            └── level3/
-                └── exercise1/        # Polymorphic domain model & layered architecture (Sports Newsroom)
-                    ├── Editor.java
-                    ├── News.java
-                    ├── FootballNews.java
-                    ├── BasketballNews.java
-                    ├── TennisNews.java
-                    ├── F1News.java
-                    ├── MotorcyclingNews.java
-                    ├── NewsroomManager.java
-                    └── Main.java
+└── src/main/java/
+    ├── level1/
+    │   ├── exercise1/   # Instrument, WindInstrument, StringInstrument, PercussionInstrument, Main
+    │   └── exercise2/   # Car (static vs final), Main
+    ├── level2/
+    │   └── exercise1/   # Phone, Camera, Clock, SmartPhone, Main
+    └── level3/
+        ├── exercise1/   # Sports Newsroom: Editor, News (+5 subclasses), NewsroomManager, Main
+        └── exercise2/   # Tech Repair Center: Technician, RepairOrder (+5 subclasses), ServiceCenterManager, Main
 ```
 
----
+## Level 1 - Inheritance and JVM Memory
 
-## Exercises Breakdown & OOP Concepts Applied
+### Exercise 1 - Musical Instruments
 
-### Level 1 — Fundamentals of Inheritance & JVM Memory Scope
+- Abstract class `Instrument` (`name`, `price`, abstract `play()`), with three subclasses overriding `play()`.
+- Constructor chaining with `super(...)`; fields are `private` and accessed through getters.
+- **Class loading:** the JVM loads a class only once, on the first `new` or the first access to a `static` member.
+  - `static { ... }` runs once, when the class is loaded.
+  - `{ ... }` (instance block) runs before every constructor call.
 
-* **Exercise 1 (`level1.exercise1` — Musical Instruments):**
-    * **Concepts:** `abstract` base class (`Instrument`), single inheritance (`WindInstrument`, `StringInstrument`, `PercussionInstrument`), constructor chaining via `super(...)`, and `@Override` of abstract methods (`play()`).
-    * **JVM Class Loading:** Demonstrates that the JVM loads a class into memory **only once**—triggered either on the first instantiation (`new`) or the first access to a `static` member—executing `static { ... }` initialization blocks once upon loading and instance `{ ... }` blocks before every constructor call.
+### Exercise 2 - Car (`static` vs `final`)
 
-* **Exercise 2 (`level1.exercise2` — Car Model & Modifiers):**
-    * **Concepts:** Differences in memory scope, mutability, and initialization timing across `static final` (class-level constant initialized at declaration), `static` (shared class-level mutable state), and `final` (instance-level constant initialized inside the constructor).
-    * **Method Invocation:** Contrasts calling `static` methods via class reference (`Car.brake()`) against instance methods via object reference (`car.accelerate()`).
+| Attribute | Modifiers      | Scope                      | Mutable?           | Initialised                           |
+|:----------|:---------------|:---------------------------|:-------------------|:--------------------------------------|
+| `BRAND`   | `static final` | Class (shared constant)    | No                 | At declaration or in a `static` block |
+| `model`   | `static`       | Class (shared by all cars) | Yes                | At declaration or via setter          |
+| `power`   | `final`        | Instance                   | No (once assigned) | In the constructor                    |
 
----
+- `Car.brake()` is `static` (no object needed); `accelerate()` is an instance method.
+- Changing `model` affects every `Car`; `power` stays independent per object.
 
-### Level 2 — Inheritance vs. Interfaces
+## Level 2 - Inheritance vs. Interfaces
 
-* **Exercise 1 (`level2.exercise1` — Phone & SmartPhone):**
-    * **Concepts:** Combines single class inheritance (`SmartPhone extends Phone`) with multiple interface implementation (`implements Camera, Clock`).
-    * **Architectural Distinction:** Models identity (**IS-A**: a `SmartPhone` *is a* `Phone`) through a superclass while decoupling independent capabilities (**CAN-DO**: *can take photos* and *can set an alarm*) through focused interfaces.
+### Exercise 1 - SmartPhone
 
----
+- `SmartPhone extends Phone implements Camera, Clock`.
+- **IS-A** (inheritance) defines identity; **CAN-DO** (interfaces) defines capabilities.
+- Interface-typed references (`Clock clock = new SmartPhone(...)`) only expose that contract, enabling loose coupling and heterogeneous collections such as `List<Camera>`.
 
-### Level 3 — Sports Newsroom Management System (`level3.exercise1`)
+## Level 3 - Layered Architecture with Polymorphism
 
-A complete console application designed with a **layered architecture** that isolates domain entities, business logic, and console I/O:
+Both exercises share the same design:
 
 ```text
-+------------------+       delegates       +--------------------+       manages       +----------------+
-|    Main (UI)     | --------------------> |  NewsroomManager   | --------------------> |     Editor     |
-| (Scanner / Menu) | <-------------------- |  (Business Logic)  | <-------------------- |  (List<News>)  |
-+------------------+   boolean / values    +--------------------+                       +----------------+
-                                                                                                 |
-                                                                                          polymorphism
-                                                                                                 v
-                                                                                    +------------------------+
-                                                                                    |     News (abstract)    |
-                                                                                    +------------------------+
-                                                                                      ^   ^    ^    ^     ^
-                                                                                      |   |    |    |     |
-                                                                              Football  Bask. Ten.  F1  MotoGP
+Main (console UI)  ->  Manager (business logic)  ->  Owner entity (List of items)  ->  Abstract item + 5 subclasses
 ```
 
-#### 1. Domain Model (`Editor` & `News` Hierarchy)
-* **`Editor`:** Encapsulates editor identity (`name`, `dni`, shared `static` base `salary = 1500.0`) and manages an internal `List<News>` with controlled operations (`addNews`, `removeNews` by headline).
-* **`News` (Abstract Base Class):** Defines shared state (`headline`, `text`, `score`, `price`) and enforces polymorphic pricing and scoring contracts (`abstract double calculatePrice()`, `abstract int calculateScore()`).
-* **Concrete Subclasses:**
-    * `FootballNews` (attributes: `competition`, `club`, `player`)
-    * `BasketballNews` (attributes: `competition`, `club`)
-    * `TennisNews` (attributes: `competition`, `player`)
-    * `F1News` (attribute: `team`)
-    * `MotorcyclingNews` (attribute: `team`)
+- **Main:** menu, `Scanner` input, validation of empty fields, output messages. Reads input with `nextLine().trim()` and parses numbers inside `readInt` (`try-catch`).
+- **Manager:** no `Scanner` and no `System.out`. Returns `boolean`, `List`, `int` or `double`; `null` / `-1` mean "not found".
+- **Domain:** abstract base class with two abstract calculation methods; each subclass calls `setX(calculateX())` at the end of its constructor, after assigning its own attributes.
 
-Each subclass invokes `setPrice(calculatePrice())` and `setScore(calculateScore())` inside its constructor so every news item initializes with accurate domain rules immediately upon instantiation.
+### Exercise 1 - Sports Newsroom (`level3.exercise1`)
 
-#### 2. Business Logic Layer (`NewsroomManager`)
-* Completely decoupled from `System.in` and `System.out` (no `Scanner` or console printing inside business logic).
-* Prevents duplicate editor registrations by DNI (`equalsIgnoreCase`), safely guards against `null` references, and delegates polymorphic score/price calculations through `News` base references.
+Classes: `Editor`, abstract `News`, `FootballNews`, `BasketballNews`, `TennisNews`, `F1News`, `MotorcyclingNews`, `NewsroomManager`, `Main`.
 
-#### 3. Console Presentation Layer (`Main`)
-* Provides an interactive menu with safe `Scanner` input parsing (`Integer.parseInt(scanner.nextLine().trim())` inside a `try-catch` helper to prevent buffer newline bugs and `NumberFormatException`).
-* Supports 7 core operations:
-    1. Introduce editor
-    2. Remove editor
-    3. Assign news to an editor (polymorphic instantiation across all 5 sports)
-    4. Remove news by editor DNI and headline
-    5. Show all news assigned to an editor
-    6. Calculate news score
-    7. Calculate news price
+- `Editor`: `name`, immutable `dni`, shared `static` `salary = 1500.0`, and a `List<News>`.
+- `News`: `headline`, `text` (starts as `""`), `score`, `price`, with abstract `calculatePrice()` and `calculateScore()`.
 
----
+| Subclass     | Base price | Price modifiers                                                     | Base score | Score modifiers                                                         |
+|:-------------|:-----------|:--------------------------------------------------------------------|:-----------|:------------------------------------------------------------------------|
+| Football     | 300 €      | +100 Champions League; +100 Barça/Madrid; +50 Ferran Torres/Benzema | 5          | +3 Champions League; +2 Liga; +1 Barça/Madrid; +1 Ferran Torres/Benzema |
+| Basketball   | 250 €      | +75 Euroleague; +75 Barça/Madrid                                    | 4          | +3 Euroleague; +2 ACB; +1 Barça/Madrid                                  |
+| Tennis       | 150 €      | +100 Federer/Nadal/Djokovic                                         | 4          | +3 Federer/Nadal/Djokovic                                               |
+| F1           | 100 €      | +50 Ferrari/Mercedes                                                | 4          | +2 Ferrari/Mercedes                                                     |
+| Motorcycling | 100 €      | +50 Honda/Yamaha                                                    | 3          | +3 Honda/Yamaha                                                         |
 
-## Pricing & Scoring Rules Summary (`level3.exercise1`)
+Menu: 1 Introduce editor, 2 Remove editor, 3 Assign news to an editor, 4 Remove news, 5 Show all news by editor, 6 Calculate news score, 7 Calculate news price, 0 Exit.
 
-| Sport Subclass | Base Price | Price Modifiers | Base Score | Score Modifiers |
-| :--- | :--- | :--- | :--- | :--- |
-| **Football** | `300 €` | `+100 €` Champions League<br>`+100 €` Barça or Madrid<br>`+50 €` Ferran Torres or Benzema | `5 pts` | `+3 pts` Champions League<br>`+2 pts` Liga<br>`+1 pt` Barça or Madrid<br>`+1 pt` Ferran Torres or Benzema |
-| **Basketball** | `250 €` | `+75 €` Euroleague<br>`+75 €` Barça or Madrid | `4 pts` | `+3 pts` Euroleague<br>`+2 pts` Liga ACB<br>`+1 pt` Barça or Madrid |
-| **Tennis** | `150 €` | `+100 €` Federer, Nadal or Djokovic | `4 pts` | `+3 pts` Federer, Nadal or Djokovic |
-| **F1** | `100 €` | `+50 €` Ferrari or Mercedes | `4 pts` | `+2 pts` Ferrari or Mercedes |
-| **Motorcycling** | `100 €` | `+50 €` Honda or Yamaha | `3 pts` | `+3 pts` Honda or Yamaha |
+### Exercise 2 - Tech Repair Center (`level3.exercise2`)
 
----
+Classes: `Technician`, abstract `RepairOrder`, `SmartphoneRepair`, `LaptopRepair`, `ConsoleRepair`, `SmartwatchRepair`, `TabletRepair`, `ServiceCenterManager`, `Main`.
 
-## Prerequisites & Execution
+- `Technician`: `name`, immutable `employeeId`, shared `static` `baseSalary = 1650.0`, and a `List<RepairOrder>`.
+- `RepairOrder`: `ticketCode`, `issueDescription` (starts as `""`), `warrantyMonths`, `totalCost`, with abstract `calculateTotalCost()` and `calculateWarrantyMonths()`.
+- Attributes that feed the calculations (`brand`, `component`...) have no setters, so cost and warranty cannot become stale.
 
-* **Java Development Kit (JDK):** Java 17 or higher (uses enhanced `switch` expressions `case 1 -> ...`).
-* **IDE:** IntelliJ IDEA (or any standard Java IDE / CLI).
+| Subclass | Base cost | Cost modifiers | Base warranty | Warranty modifiers |
+| :-- | :-- | :-- | :-- | :-- |
+| Smartphone | 80 € | +50 Apple/Samsung; +70 Screen/Motherboard | 6 months | +6 Apple/Samsung; +3 Battery |
+| Laptop | 120 € | +80 MacBook/ThinkPad; +90 Motherboard/GPU | 6 months | +6 MacBook/ThinkPad; +6 Motherboard |
+| Console | 90 € | +45 PS5/Xbox Series X; +40 HDMI | 3 months | +3 PS5/Nintendo Switch; +3 HDMI |
+| Smartwatch | 60 € | +35 Apple Watch/Garmin | 3 months | +3 Apple Watch/Garmin |
+| Tablet | 85 € | +45 iPad/Galaxy Tab; +60 Screen | 6 months | +6 iPad/Galaxy Tab |
 
-### Running via Command Line
-From the project root directory:
+`ServiceCenterManager`:
+
+- Public methods: `addTechnician`, `removeTechnician`, `assignOrderToTechnician`, `removeOrderFromTechnician`, `getOrdersByTechnician`, `calculateOrderWarranty`, `calculateOrderCost`, plus the helper `hasTechnician`.
+- `getOrdersByTechnician` returns `null` if the technician does not exist, and an empty list if they have no orders.
+- Ticket codes are unique across all technicians.
+- All inputs are normalized with `trim()` and compared with `equalsIgnoreCase(...)` (single `isBlank` helper).
+
+Menu: 1 Register technician, 2 Remove technician, 3 Assign repair order, 4 Remove repair order, 5 Show orders by technician, 6 Calculate warranty (months), 7 Calculate total cost (€), 0 Exit.
+
+Example: Apple smartphone with a `Screen` repair costs 200 € (80 + 50 + 70) and has 12 months of warranty (6 + 6).
+
+## Running the Project
 
 ```bash
-# Compile all source files
-javac -d out src/main/java/level3/exercise1/*.java
+# Compile
+javac -d out $(find src/main/java -name "*.java")
 
-# Run the Sports Newsroom application
+# Run any exercise
 java -cp out level3.exercise1.Main
+java -cp out level3.exercise2.Main
 ```
 
----
+Or open the project in IntelliJ IDEA as a Maven project and run the `Main` class of the desired package.
 
-## Engineering Conventions Used
+## Engineering Conventions
 
-* **Language:** Codebase, identifiers, Git commits, and UI messages written in English.
-* **Separation of Concerns (SRP):** Strict boundary between domain entities (`Editor`, `News`), state management (`NewsroomManager`), and user I/O (`Main`).
-* **Defensive Input Handling:** Trimmed string inputs, early guard clauses (`if (value.isEmpty()) return;`), and centralized integer parsing (`readInt`).
+- All code, identifiers, UI messages and commits are written in English.
+- Conventional Commits (`feat:`, `fix:`, `docs:`, `refactor:`), with atomic commits per layer.
+- Principles applied: KISS, DRY, Single Responsibility, early return (guard clauses), no magic behaviour hidden in the UI layer.
