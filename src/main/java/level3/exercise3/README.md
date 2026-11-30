@@ -72,7 +72,7 @@ Cada subclase debe:
 * **Métodos públicos requeridos:**
   1. `public boolean addDriver(String name, String licenseId)` — Valida que no haya nulos/vacíos ni `licenseId` duplicado.
   2. `public boolean removeDriver(String licenseId)` — Elimina al conductor si existe.
-  3. `public boolean assignShipmentToDriver(String licenseId, Shipment shipment)` — Asigna el envío al conductor validando que el `trackingCode` no exista en ningún conductor de la flota.
+  3. `public boolean assignShipmentToDriver(String licenseId, Shipment shipment)` — Asigna el envío al conductor validando que él `trackingCode` no exista en ningún conductor de la flota.
   4. `public boolean removeShipmentFromDriver(String licenseId, String trackingCode)` — Elimina el envío del conductor indicado.
   5. `public List<Shipment> getShipmentsByDriver(String licenseId)` — Devuelve `null` si el conductor no existe, o su lista de envíos asignados.
   6. `public int calculateShipmentDays(String licenseId, String trackingCode)` — Devuelve los días estimados de entrega, o `-1` si no existe el conductor o el envío.
