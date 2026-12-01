@@ -25,6 +25,18 @@ public class LogisticsManager {
         return drivers.removeIf(driver -> driver.getLicenseId().equalsIgnoreCase(licenseId));
     }
 
+    public boolean assignShipmentToDriver(String licenseId, Shipment shipment) {
+        if (licenseId == null || shipment == null) {
+            return false;
+        }
+        for (Driver driver : drivers) {
+            if (driver.getLicenseId().equalsIgnoreCase(licenseId)) {
+                return driver.addShipment(shipment);
+            }
+        }
+        return false;
+    }
+
     public boolean hasDriver(String licenseId) {
         if (licenseId == null) {
             return false;
