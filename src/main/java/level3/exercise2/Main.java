@@ -80,21 +80,13 @@ public class Main {
 
         System.out.println("\n--- ASSIGNED REPAIR ORDERS ---");
         for (RepairOrder order : orders) {
-            System.out.printf("Ticket: %s | Type: %s | Warranty: %d months | Cost: %.2f €%n",
-                    order.getTicketCode(),
-                    order.getClass().getSimpleName(),
-                    order.getWarrantyMonths(),
-                    order.getTotalCost());
+            System.out.printf("Ticket: %s | Type: %s | Warranty: %d months | Cost: %.2f €%n", order.getTicketCode(), order.getClass().getSimpleName(), order.getWarrantyMonths(), order.getTotalCost());
         }
     }
 
     private static void handleRemoveRepairOrder(Scanner scanner, ServiceCenterManager manager) {
         String employeeId = readEmployeeId(scanner);
         if (employeeId == null) return;
-        if (!manager.hasTechnician(employeeId)) {
-            System.out.println("Error: Technician not found.");
-            return;
-        }
 
         String ticketCode = readTicketCode(scanner);
         if (ticketCode == null) return;
@@ -124,10 +116,11 @@ public class Main {
         if (option < 1 || option > 5) {
             return;
         }
-        RepairOrder order = null;
+
         String ticketCode = readTicketCode(scanner);
         if (ticketCode == null) return;
 
+        RepairOrder order;
         switch (option) {
             case 1 -> {
                 String brand = readRequiredInput(scanner, "Enter the Brand: ", "Brand");
@@ -155,16 +148,13 @@ public class Main {
                 if (brand == null) return;
                 order = new SmartwatchRepair(ticketCode, brand);
             }
-            case 5 -> {
-                String brand = readRequiredInput(scanner, "Enter the Brand: ", "Brand");
+
+            default -> {
+                String brand = readRequiredInput(scanner, "Enter the brand: ", "Brand");
                 if (brand == null) return;
                 String component = readRequiredInput(scanner, "Enter the component: ", "Component");
                 if (component == null) return;
                 order = new TabletRepair(ticketCode, brand, component);
-            }
-            default -> {
-                System.out.println("Error: Invalid repair type.");
-                return;
             }
         }
 
