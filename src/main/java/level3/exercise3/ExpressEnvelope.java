@@ -4,11 +4,11 @@ public class ExpressEnvelope extends Shipment {
     private final String city;
     private final boolean urgentMorning;
 
-    public ExpressEnvelope(String tackingCode, String city, boolean isFragile) {
-        super(tackingCode);
+    public ExpressEnvelope(String trackingCode, String city, boolean isFragile) {
+        super(trackingCode);
         this.city = city;
         this.urgentMorning = isFragile;
-        this.setEstimatedDay(calculateEstimatedDays());
+        this.setEstimatedDays(calculateEstimatedDays());
         this.setShippingCost(calculateShippingCost());
     }
 

@@ -4,11 +4,11 @@ public class RefrigeratedCargo extends Shipment {
     private final String cargoType;
     private final boolean deepFreeze;
 
-    public RefrigeratedCargo(String tackingCode, String cargoType, boolean deepFreeze) {
-        super(tackingCode);
+    public RefrigeratedCargo(String trackingCode, String cargoType, boolean deepFreeze) {
+        super(trackingCode);
         this.cargoType = cargoType;
         this.deepFreeze = deepFreeze;
-        this.setEstimatedDay(calculateEstimatedDays());
+        this.setEstimatedDays(calculateEstimatedDays());
         this.setShippingCost(calculateShippingCost());
     }
 

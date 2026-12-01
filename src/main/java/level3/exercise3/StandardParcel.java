@@ -4,11 +4,11 @@ public class StandardParcel extends Shipment{
     private final String zone;
     private final boolean isFragile;
 
-    public StandardParcel(String tackingCode, String zone, boolean isFragile) {
-        super(tackingCode);
+    public StandardParcel(String trackingCode, String zone, boolean isFragile) {
+        super(trackingCode);
         this.zone = zone;
         this.isFragile = isFragile;
-        this.setEstimatedDay(calculateEstimatedDays());
+        this.setEstimatedDays(calculateEstimatedDays());
         this.setShippingCost(calculateShippingCost());
     }
 

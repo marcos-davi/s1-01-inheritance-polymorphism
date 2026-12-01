@@ -4,11 +4,11 @@ public class VehicleTransport extends Shipment{
     private final String vehicleType;
     private final boolean enclosedTrailer;
 
-    public VehicleTransport(String tackingCode, String vehicleType, boolean enclosedTrailer) {
-        super(tackingCode);
+    public VehicleTransport(String trackingCode, String vehicleType, boolean enclosedTrailer) {
+        super(trackingCode);
         this.vehicleType = vehicleType;
         this.enclosedTrailer = enclosedTrailer;
-        this.setEstimatedDay(calculateEstimatedDays());
+        this.setEstimatedDays(calculateEstimatedDays());
         this.setShippingCost(calculateShippingCost());
     }
 

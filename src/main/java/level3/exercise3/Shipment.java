@@ -1,21 +1,24 @@
 package level3.exercise3;
 
 public abstract class Shipment {
-    private final String tackingCode;
+    private final String trackingCode;
     private String destination;
     private double shippingCost;
-    private int estimatedDay;
+    private int estimatedDays;
 
-    public Shipment(String tackingCode) {
-        this.tackingCode = tackingCode;
+    public Shipment(String trackingCode) {
+        this.trackingCode = trackingCode;
     }
 
-    public String getTackingCode() {
-        return tackingCode;
+    public String getTrackingCode() {
+        return trackingCode;
     }
 
     public String getDestination() {
         return destination;
+    }
+    public void setDestination(String destination){
+        this.destination = destination;
     }
 
     public double getShippingCost() {
@@ -26,12 +29,12 @@ public abstract class Shipment {
         this.shippingCost = shippingCost;
     }
 
-    public int getEstimatedDay() {
-        return estimatedDay;
+    public int getEstimatedDays() {
+        return estimatedDays;
     }
 
-    protected void setEstimatedDay(int estimatedDay) {
-        this.estimatedDay = estimatedDay;
+    protected void setEstimatedDays(int estimatedDays) {
+        this.estimatedDays = estimatedDays;
     }
 
     public abstract double calculateShippingCost();

@@ -4,10 +4,10 @@ public class HeavyPallet extends Shipment{
     private final String weightCategory;
 
 
-    public HeavyPallet(String tackingCode, String weightCategory) {
-        super(tackingCode);
+    public HeavyPallet(String trackingCode, String weightCategory) {
+        super(trackingCode);
         this.weightCategory = weightCategory;
-        this.setEstimatedDay(calculateEstimatedDays());
+        this.setEstimatedDays(calculateEstimatedDays());
         this.setShippingCost(calculateShippingCost());
     }
 
