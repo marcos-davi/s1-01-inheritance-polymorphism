@@ -3,6 +3,8 @@ package level3.exercise3;
 public class RefrigeratedCargo extends Shipment {
     private final String cargoType;
     private final boolean deepFreeze;
+    private static final double BASE_COST = 95.0;
+    private static final int BASE_DAYS = 2;
 
     public RefrigeratedCargo(String trackingCode, String cargoType, boolean deepFreeze) {
         super(trackingCode);
@@ -22,7 +24,7 @@ public class RefrigeratedCargo extends Shipment {
 
     @Override
     public double calculateShippingCost() {
-        double totalCost = 95.0;
+        double totalCost = BASE_COST;
         if ("Pharma".equalsIgnoreCase(cargoType)) {
             totalCost += 40.0;
         }
@@ -34,9 +36,9 @@ public class RefrigeratedCargo extends Shipment {
 
     @Override
     public int calculateEstimatedDays() {
-        int totalDays = 2;
+        int totalDays = BASE_DAYS;
         if (isDeepFreeze()){
-            totalDays += 2;
+            totalDays += 1;
 
         }
         return totalDays;

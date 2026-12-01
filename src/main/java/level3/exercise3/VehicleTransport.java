@@ -3,6 +3,8 @@ package level3.exercise3;
 public class VehicleTransport extends Shipment{
     private final String vehicleType;
     private final boolean enclosedTrailer;
+    private static final double BASE_COST = 250.0;
+    private static final int BASE_DAYS = 5;
 
     public VehicleTransport(String trackingCode, String vehicleType, boolean enclosedTrailer) {
         super(trackingCode);
@@ -14,7 +16,7 @@ public class VehicleTransport extends Shipment{
 
     @Override
     public double calculateShippingCost() {
-        double totalCost = 250.0;
+        double totalCost = BASE_COST;
         if("Luxury".equalsIgnoreCase(vehicleType)){
             totalCost += 90.0;
         }
@@ -26,7 +28,7 @@ public class VehicleTransport extends Shipment{
 
     @Override
     public int calculateEstimatedDays() {
-        int totalDays = 5;
+        int totalDays = BASE_DAYS;
         if(enclosedTrailer){
             totalDays -= 1;
         }
