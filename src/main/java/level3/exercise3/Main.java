@@ -70,9 +70,24 @@ public class Main {
     }
 
     public static void removeShipmentFromDriver(Scanner scanner, LogisticsManager manager) {
-        String licenseId = scanner.nextLine();
-        String trackingCode = scanner.nextLine();
+        System.out.println("Enter the licenceId: ");
+        String licenseId = scanner.nextLine().trim();
+        if (licenseId.isEmpty()) {
+            System.out.println("Error: The license ID cannot be empty.");
+            return;
+        }
+        System.out.println("Enter the tracking code: ");
 
+        String trackingCode = scanner.nextLine().trim();
+        if (trackingCode.isEmpty()) {
+            System.out.println("Error: The tracking code cannot be empty.");
+            return;
+        }
+        if (manager.removeShipmentFromDriver(licenseId, trackingCode)) {
+            System.out.println("Shipment removed successfully");
+        } else {
+            System.out.println("Error: Driver not found or shipment not assigned to this driver.");
+        }
     }
 
     private static void showMenu() {
@@ -97,7 +112,6 @@ public class Main {
             }
         }
     }
-
 
 
 }
