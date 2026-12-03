@@ -1,5 +1,6 @@
 package level3.exercise3;
 
+import java.util.List;
 import java.util.Scanner;
 
 public class Main {
@@ -23,7 +24,7 @@ public class Main {
 
                 }
                 case 3 -> {
-                    System.out.println("Main.main3");
+                    getShipmentsByDriver(scanner);
                 }
                 case 4 -> {
                     System.out.println("Main.main4");
@@ -87,6 +88,28 @@ public class Main {
             System.out.println("Shipment removed successfully");
         } else {
             System.out.println("Error: Driver not found or shipment not assigned to this driver.");
+        }
+    }
+
+    private static void getShipmentsByDriver(Scanner scanner) {
+        System.out.println("Enter the licenceId: ");
+        String licenceId = scanner.nextLine().trim();
+
+        if (licenceId.isEmpty()) {
+            System.out.println("Error: The license ID cannot be empty.");
+            return;
+        }
+
+        List<Shipment> shipments = manager.getShipmentsByDriver(licenceId);
+        if (shipments.isEmpty()) {
+            System.out.println("This driver has no assigned shipments.");
+            return;
+        }
+        for (Shipment shipment : shipments) {
+            System.out.println("Tracking code: " + shipment.getTrackingCode());
+            System.out.println("Destination: " + shipment.getDestination());
+            System.out.println("Shipping cost: " + shipment.getShippingCost());
+            System.out.println("Estimated days: " + shipment.getEstimatedDays());
         }
     }
 
