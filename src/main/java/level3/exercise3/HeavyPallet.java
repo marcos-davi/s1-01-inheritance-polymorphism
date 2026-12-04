@@ -3,7 +3,9 @@ package level3.exercise3;
 public class HeavyPallet extends Shipment{
     private final String weightCategory;
     private static final double BASE_COST = 140.0;
+    private static final double OVERWEIGHT_COST = 65.0;
     private static final int BASE_DAYS = 4;
+    private static final int OVERWEIGHT_DAYS = 2;
 
 
     public HeavyPallet(String trackingCode, String weightCategory) {
@@ -13,11 +15,15 @@ public class HeavyPallet extends Shipment{
         this.setShippingCost(calculateShippingCost());
     }
 
+    public String getWeightCategory() {
+        return weightCategory;
+    }
+
     @Override
     public double calculateShippingCost() {
         double totalCost = BASE_COST;
         if ("Overweight".equalsIgnoreCase(weightCategory)) {
-            totalCost += 65.0;
+            totalCost += OVERWEIGHT_COST;
         }
         return totalCost;
     }
@@ -27,7 +33,7 @@ public class HeavyPallet extends Shipment{
     public int calculateEstimatedDays() {
         int totalDays = BASE_DAYS;
         if("Overweight".equalsIgnoreCase(weightCategory)){
-            totalDays += 2;
+            totalDays += OVERWEIGHT_DAYS;
         }
         return totalDays;
     }

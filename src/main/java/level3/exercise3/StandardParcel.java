@@ -4,8 +4,9 @@ public class StandardParcel extends Shipment{
     private final String zone;
     private final boolean isFragile;
     private static final double BASE_COST = 12.0;
+    private static final double INTERNATIONAL_SURCHARGE_COST = 8.0;
     private static final int BASE_DAYS = 3;
-
+    private static final int INTERNATIONAL_SURCHARGE_DAYS= 4;
 
     public StandardParcel(String trackingCode, String zone, boolean isFragile) {
         super(trackingCode);
@@ -15,11 +16,19 @@ public class StandardParcel extends Shipment{
         setShippingCost(calculateShippingCost());
     }
 
+    public String getZone() {
+        return zone;
+    }
+
+    public boolean isFragile() {
+        return isFragile;
+    }
+
     @Override
     public double calculateShippingCost() {
         double totalCost = BASE_COST;
         if("International".equalsIgnoreCase(zone)){
-            totalCost += 8.0;
+            totalCost += INTERNATIONAL_SURCHARGE_COST;
         }
         if(isFragile){
             totalCost += 5.0;
@@ -31,7 +40,7 @@ public class StandardParcel extends Shipment{
     public int calculateEstimatedDays() {
         int totalDays = BASE_DAYS;
         if("International".equalsIgnoreCase(zone)){
-            totalDays += 4;
+            totalDays += INTERNATIONAL_SURCHARGE_DAYS;
         }
         return totalDays;
     }
