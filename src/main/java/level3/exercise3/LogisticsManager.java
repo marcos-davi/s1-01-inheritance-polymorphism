@@ -10,16 +10,16 @@ public class LogisticsManager {
     private final List<Driver> drivers = new ArrayList<>();
 
 
-    public boolean addDriver(Driver driver) {
-        if (driver == null) {
+    public boolean addDriver(String name, String licenseId) {
+        if (name == null || licenseId == null) {
             return false;
         }
         for (Driver driveExists : drivers) {
-            if (driver.getLicenseId().equalsIgnoreCase(driveExists.getLicenseId())) {
-                return false;
+            if (!driveExists.getLicenseId().equalsIgnoreCase(licenseId.trim())) {
+                return drivers.add(driveExists);
             }
         }
-        return drivers.add(driver);
+        return false;
     }
 
     public boolean removeDriver(String licenseId) {
@@ -30,15 +30,25 @@ public class LogisticsManager {
     }
 
     public boolean assignShipmentToDriver(String licenseId, Shipment shipment) {
-        if (licenseId == null || shipment == null) {
+        // 1. Validar que el envío y su código no sean nulos ni vacíos
+        if (shipment == null || isBlank(shipment.getTrackingCode())) {
             return false;
         }
-        for (Driver driver : drivers) {
-            if (driver.getLicenseId().equalsIgnoreCase(licenseId)) {
-                return driver.addShipment(shipment);
-            }
+
+        // 2. Buscar al conductor; si no existe, abortar
+        Driver driver = findDriverById(licenseId);
+        if (driver == null) {
+            return false;
         }
-        return false;
+
+        // 3. Comprobar que el trackingCode no exista ya en NINGÚN conductor de la flota
+        if (trackingCodeExists(shipment.getTrackingCode())) {
+            return false;
+        }
+
+        // 4. Todo correcto: delegar en Driver para guardar el envío
+        driver.addShipment(shipment);
+        return true;
     }
 
     public boolean removeShipmentFromDriver(String licenseId, String trackingCode) {
@@ -106,4 +116,45 @@ public class LogisticsManager {
         }
         return false;
     }
+
+    private Driver findDriverById(String licenseId) {
+        if (isBlank(licenseId)) {
+            return null;
+        }
+        String id = licenseId.trim();
+        for (Driver driver : drivers) {
+            if (driver.getLicenseId().equalsIgnoreCase(id)) {
+                return driver;
+            }
+        }
+        return null;
+    }
+
+    private Shipment findShipmentByCode(Driver driver, String trackingCode) {
+        if (driver == null || isBlank(trackingCode)) {
+            return null;
+        }
+        String code = trackingCode.trim();
+        for (Shipment shipment : driver.getAssignedShipments()) {
+            String storedCode = shipment.getTrackingCode();
+            if (storedCode != null && code.equalsIgnoreCase(storedCode.trim())) {
+                return shipment;
+            }
+        }
+        return null;
+    }
+
+    private boolean trackingCodeExists(String trackingCode) {
+        for (Driver driver : drivers) {
+            if (findShipmentByCode(driver, trackingCode) != null) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    private boolean isBlank(String value) {
+        return value == null || value.trim().isEmpty();
+    }
+
 }
