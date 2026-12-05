@@ -24,6 +24,7 @@ public class Main {
 
                 }
                 case 3 -> {
+                    assignShipmentToDriver();
 
                 }
                 case 4 -> {
@@ -48,6 +49,8 @@ public class Main {
         scanner.close();
     }
 
+
+
     private static void addDriver() {
         String name = readRequiredInput("Enter the driver's name: ", "Name");
         if (name == null) return;
@@ -71,6 +74,9 @@ public class Main {
         } else {
             System.out.println("Error: A driver with that licenseId doesn't exist.");
         }
+    }
+
+    private static void assignShipmentToDriver() {
     }
 
     private static void removeShipmentFromDriver() {
