@@ -5,21 +5,23 @@ import java.util.Collections;
 import java.util.List;
 
 public class LogisticsManager {
-    private static final double COST_NOT_FOUND = -0.1;
+    private static final double COST_NOT_FOUND = -1.0;
     private static final int DAYS_NOT_FOUND = -1;
     private final List<Driver> drivers = new ArrayList<>();
 
 
     public boolean addDriver(String name, String licenseId) {
-        if (name == null || licenseId == null) {
+        if (isBlank(name) || isBlank(licenseId)) {
             return false;
         }
         for (Driver driveExists : drivers) {
-            if (!driveExists.getLicenseId().equalsIgnoreCase(licenseId.trim())) {
-                return drivers.add(driveExists);
+            if (driveExists.getLicenseId().equalsIgnoreCase(licenseId)) {
+                return false;
             }
         }
-        return false;
+        Driver driveExists = new Driver(name.trim(), licenseId.trim());
+        return drivers.add(driveExists);
+
     }
 
     public boolean removeDriver(String licenseId) {
@@ -65,7 +67,7 @@ public class LogisticsManager {
 
     public List<Shipment> getShipmentsByDriver(String licenseId) {
         if (licenseId == null) {
-            return Collections.emptyList();
+            return null;
         }
 
         for (Driver driver : drivers) {
@@ -74,7 +76,7 @@ public class LogisticsManager {
             }
         }
 
-        return Collections.emptyList();
+        return null;
     }
 
     public double calculateShipmentCost(String trackingCode) {
