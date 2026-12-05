@@ -13,24 +13,25 @@ public class Main {
 
         do {
             showMenu();
-            option = readInt(scanner, "Choose an option: ");
+            option = readInt("Choose an option: ");
 
             switch (option) {
                 case 1 -> {
-                    addDriver(scanner, manager);
+                    addDriver();
                 }
                 case 2 -> {
-                    removeShipmentFromDriver(scanner, manager);
+                    removeDriver();
 
                 }
                 case 3 -> {
-                    getShipmentsByDriver(scanner);
+
                 }
                 case 4 -> {
-                    System.out.println("Main.main4");
+                    removeShipmentFromDriver();
+
                 }
                 case 5 -> {
-                    System.out.println("Main.main5");
+                    showAllShipmentsByDriver();
                 }
                 case 6 -> {
                     System.out.println("Main.main6");
@@ -43,60 +44,54 @@ public class Main {
                 }
                 default -> System.out.println("Invalid option. Please choose between 0 and 7.");
             }
-
         } while (!exit);
-
+        scanner.close();
     }
 
-    private static void addDriver(Scanner scanner, LogisticsManager manager) {
-        System.out.println("Enter the driver's name: ");
-        String name = scanner.nextLine().trim();
-        if (name.isEmpty()) {
-            System.out.println("Error: The name cannot be empty.");
-            return;
-        }
-        System.out.println("Enter the licenceId: ");
-        String licenseId = scanner.nextLine().trim();
-        if (licenseId.isEmpty()) {
-            System.out.println("Error: The licenceId cannot be empty.");
-            return;
-        }
-        Driver driveAdd = new Driver(name, licenseId);
-        if (manager.addDriver(driveAdd)) {
+    private static void addDriver() {
+        String name = readRequiredInput("Enter the driver's name: ", "Name");
+        if (name == null) return;
+
+        String licenceId = readLicenseId();
+        if (licenceId == null) return;
+
+        if (manager.addDriver(name, licenceId)) {
             System.out.println("Driver added successfully");
         } else {
             System.out.println("Error: A driver with that licenseId already exists.");
         }
-
     }
 
-    public static void removeShipmentFromDriver(Scanner scanner, LogisticsManager manager) {
-        System.out.println("Enter the licenceId: ");
-        String licenseId = scanner.nextLine().trim();
-        if (licenseId.isEmpty()) {
-            System.out.println("Error: The license ID cannot be empty.");
-            return;
-        }
-        System.out.println("Enter the tracking code: ");
+    private static void removeDriver() {
+        String licenceId = readLicenseId();
+        if (licenceId == null) return;
 
-        String trackingCode = scanner.nextLine().trim();
-        if (trackingCode.isEmpty()) {
-            System.out.println("Error: The tracking code cannot be empty.");
-            return;
+        if (manager.removeDriver(licenceId)) {
+            System.out.println("Driver removed successfully");
+        } else {
+            System.out.println("Error: A driver with that licenseId doesn't exist.");
         }
-        if (manager.removeShipmentFromDriver(licenseId, trackingCode)) {
+    }
+
+    private static void removeShipmentFromDriver() {
+        String licenceId = readLicenseId();
+        if (licenceId == null) return;
+
+        String trackingCode = readTrackingCode();
+        if (trackingCode == null) return;
+        if (manager.removeShipmentFromDriver(licenceId, trackingCode)) {
             System.out.println("Shipment removed successfully");
         } else {
             System.out.println("Error: Driver not found or shipment not assigned to this driver.");
         }
     }
 
-    private static void getShipmentsByDriver(Scanner scanner) {
-        System.out.println("Enter the licenceId: ");
-        String licenceId = scanner.nextLine().trim();
+    private static void showAllShipmentsByDriver() {
+        String licenceId = readLicenseId();
+        if (licenceId == null) return;
 
-        if (licenceId.isEmpty()) {
-            System.out.println("Error: The license ID cannot be empty.");
+        if (!manager.hasDriver(licenceId)) {
+            System.out.println("Error: Driver not found.");
             return;
         }
 
@@ -124,10 +119,10 @@ public class Main {
         System.out.println("0. Exit");
     }
 
-    private static int readInt(Scanner scanner, String prompt) {
+    private static int readInt(String prompt) {
         while (true) {
             System.out.println(prompt);
-            String input = scanner.nextLine().trim();
+            String input = Main.scanner.nextLine().trim();
             try {
                 return Integer.parseInt(input);
             } catch (NumberFormatException e) {
@@ -136,5 +131,31 @@ public class Main {
         }
     }
 
+    private static String readRequiredInput(String prompt, String fieldName) {
+        System.out.println(prompt);
+        String value = scanner.nextLine().trim();
+        if (value.isEmpty()) {
+            System.out.println("Error: " + fieldName + " cannot be empty.");
+            return null;
+        }
+        return value;
+    }
 
+    private static String readLicenseId() {
+        return readRequiredInput("Enter the license ID: ", "License ID");
+    }
+
+    private static String readTrackingCode() {
+        return readRequiredInput("Enter the tracking code: ", "Tracking code");
+    }
+
+    private static boolean readBoolean(String prompt) {
+        while (true) {
+            System.out.println(prompt + " (yes/no): ");
+            String input = scanner.nextLine().trim();
+            if ("yes".equalsIgnoreCase(input) || "y".equalsIgnoreCase(input)) return true;
+            if ("no".equalsIgnoreCase(input) || "n".equalsIgnoreCase(input)) return false;
+            System.out.println("Invalid input. Please enter 'yes' or 'no'.");
+        }
+    }
 }
