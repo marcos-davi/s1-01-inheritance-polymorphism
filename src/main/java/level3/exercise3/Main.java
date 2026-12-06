@@ -51,12 +51,6 @@ public class Main {
         scanner.close();
     }
 
-    private static void calculateShipmentTotalCost() {
-    }
-
-    private static void calculateShipmentEstimatedDelivery() {
-    }
-
 
     private static void addDriver() {
         String name = readRequiredInput("Enter the driver's name: ", "Name");
@@ -123,20 +117,20 @@ public class Main {
             }
             case 3 -> {
                 String cargoType = readRequiredInput("Enter the cargo type (General/Pharma): ", "Cargo type");
-                if(cargoType == null) return;
+                if (cargoType == null) return;
                 boolean deepFreezer = readBoolean("Does it require deep freeze?");
                 shipment = new RefrigeratedCargo(trackingCode, cargoType, deepFreezer);
 
             }
             case 4 -> {
                 String weightCategory = readRequiredInput("Enter the weight category (Standard/Overweight): ", "Weight category");
-                if(weightCategory == null) return;
+                if (weightCategory == null) return;
                 shipment = new HeavyPallet(trackingCode, weightCategory);
 
             }
             case 5 -> {
                 String vehicleType = readRequiredInput("Enter the vehicle type: ", "Vehicle type");
-                if(vehicleType == null) return;
+                if (vehicleType == null) return;
                 boolean enclosedTrailer = readBoolean("Does it require an enclosed trailer?");
                 shipment = new VehicleTransport(trackingCode, vehicleType, enclosedTrailer);
             }
@@ -180,9 +174,33 @@ public class Main {
         }
         for (Shipment shipment : shipments) {
             System.out.println("Tracking code: " + shipment.getTrackingCode());
-            if(shipment.getDestination() != null )System.out.println("Destination: " + shipment.getDestination());
+            if (shipment.getDestination() != null) System.out.println("Destination: " + shipment.getDestination());
             System.out.println("Shipping cost: " + shipment.getShippingCost());
             System.out.println("Estimated days: " + shipment.getEstimatedDays());
+        }
+    }
+
+    private static void calculateShipmentTotalCost() {
+        String trackingCode = readTrackingCode();
+        if (trackingCode == null) return;
+
+        double cost = manager.calculateShipmentCost(trackingCode);
+        if (cost < 0) {
+            System.out.println("Error: Shipment not found.");
+        } else {
+            System.out.println("Total shipping cost: " + cost + " €");
+        }
+    }
+
+    private static void calculateShipmentEstimatedDelivery() {
+        String trackingCode = readTrackingCode();
+        if (trackingCode == null) return;
+        int days = manager.calculateShipmentDays(trackingCode);
+        if (days < 0) {
+            System.out.println("Error: Shipment not found.");
+        } else {
+            System.out.println("Estimated delivery time: " + days + " day(s)");
+
         }
     }
 
