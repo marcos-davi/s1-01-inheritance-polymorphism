@@ -35,10 +35,12 @@ public class Main {
                     showAllShipmentsByDriver();
                 }
                 case 6 -> {
-                    System.out.println("Main.main6");
+                    calculateShipmentTotalCost();
+
                 }
                 case 7 -> {
-                    System.out.println("Main.main7");
+                    calculateShipmentEstimatedDelivery();
+
                 }
                 case 0 -> {
                     exit = true;
@@ -49,6 +51,11 @@ public class Main {
         scanner.close();
     }
 
+    private static void calculateShipmentTotalCost() {
+    }
+
+    private static void calculateShipmentEstimatedDelivery() {
+    }
 
 
     private static void addDriver() {
@@ -77,6 +84,71 @@ public class Main {
     }
 
     private static void assignShipmentToDriver() {
+        String licenceId = readLicenseId();
+        if (licenceId == null) return;
+        if (!manager.hasDriver(licenceId)) {
+            System.out.println("Error: Driver not found.");
+            return;
+        }
+        System.out.println("1. Standard Parcel");
+        System.out.println("2. Express Envelope");
+        System.out.println("3. Refrigerated Cargo");
+        System.out.println("4. Heavy Pallet");
+        System.out.println("5. Vehicle Transport");
+        int type = readInt("Choose a shipment type: ");
+        if (type < 1 || type > 5) {
+            System.out.println("Error: Invalid shipment type.");
+            return;
+        }
+        String trackingCode = readTrackingCode();
+        if (trackingCode == null) {
+            return;
+        }
+        Shipment shipment = null;
+
+
+        switch (type) {
+            case 1 -> {
+                String zone = readRequiredInput("Enter the zone: ", "zone");
+                if (zone == null) return;
+                boolean isFragile = readBoolean("Is the parcel fragile?");
+                shipment = new StandardParcel(trackingCode, zone, isFragile);
+            }
+
+            case 2 -> {
+                String city = readRequiredInput("Enter the city: ", "city");
+                if (city == null) return;
+                boolean urgentMorning = readBoolean("Is urgent morning delivery required?");
+                shipment = new ExpressEnvelope(trackingCode, city, urgentMorning);
+            }
+            case 3 -> {
+                String cargoType = readRequiredInput("Enter the cargo type (General/Pharma): ", "Cargo type");
+                if(cargoType == null) return;
+                boolean deepFreezer = readBoolean("Does it require deep freeze?");
+                shipment = new RefrigeratedCargo(trackingCode, cargoType, deepFreezer);
+
+            }
+            case 4 -> {
+                String weightCategory = readRequiredInput("Enter the weight category (Standard/Overweight): ", "Weight category");
+                if(weightCategory == null) return;
+                shipment = new HeavyPallet(trackingCode, weightCategory);
+
+            }
+            case 5 -> {
+                String vehicleType = readRequiredInput("Enter the vehicle type: ", "Vehicle type");
+                if(vehicleType == null) return;
+                boolean enclosedTrailer = readBoolean("Does it require an enclosed trailer?");
+                shipment = new VehicleTransport(trackingCode, vehicleType, enclosedTrailer);
+            }
+
+        }
+        if (manager.assignShipmentToDriver(licenceId, shipment)) {
+            System.out.println("Shipment assigned successfully.");
+        } else {
+            System.out.println("Error: Tracking code already exists.");
+        }
+
+
     }
 
     private static void removeShipmentFromDriver() {
@@ -108,7 +180,7 @@ public class Main {
         }
         for (Shipment shipment : shipments) {
             System.out.println("Tracking code: " + shipment.getTrackingCode());
-            System.out.println("Destination: " + shipment.getDestination());
+            if(shipment.getDestination() != null )System.out.println("Destination: " + shipment.getDestination());
             System.out.println("Shipping cost: " + shipment.getShippingCost());
             System.out.println("Estimated days: " + shipment.getEstimatedDays());
         }
