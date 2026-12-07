@@ -95,7 +95,7 @@ public class Main {
         if (manager.removeOrderFromTechnician(employeeId, ticketCode)) {
             System.out.println("Order removed successfully.");
         } else {
-            System.out.println("Error: No repair order found with that ticket code.");
+            System.out.println("Error: Technician or repair order not found.");
         }
     }
 
@@ -198,6 +198,9 @@ public class Main {
     private static String readRequiredInput(Scanner scanner, String prompt, String fieldName) {
         while (true) {
             System.out.println(prompt);
+            if (!scanner.hasNextLine()) {
+                return null;
+            }
             String value = scanner.nextLine().trim();
             if (!value.isEmpty()) {
                 return value;
@@ -221,6 +224,10 @@ public class Main {
     private static int readInt(Scanner scanner, String prompt) {
         while (true) {
             System.out.println(prompt);
+            if (!scanner.hasNextLine()) {
+                System.out.println("No more input. Exiting the program...");
+                return 0;
+            }
             String input = scanner.nextLine().trim();
             try {
                 return Integer.parseInt(input);

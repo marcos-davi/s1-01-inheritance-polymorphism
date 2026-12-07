@@ -42,11 +42,7 @@ public class ServiceCenterManager {
 
     public boolean removeOrderFromTechnician(String employeeId, String ticketCode) {
         Technician technician = findTechnicianById(employeeId);
-        RepairOrder order = findOrderByCode(technician, ticketCode);
-        if (order == null) {
-            return false;
-        }
-        return technician.getAssignedOrders().remove(order);
+        return technician != null && technician.removeRepairOrder(ticketCode);
     }
 
     public List<RepairOrder> getOrdersByTechnician(String employeeId) {

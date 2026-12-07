@@ -1,6 +1,7 @@
 package level3.exercise2;
 
 import java.util.ArrayList;
+import java.util.Collections;
 import java.util.List;
 
 public class Technician {
@@ -36,7 +37,7 @@ public class Technician {
     }
 
     public List<RepairOrder> getAssignedOrders() {
-        return assignedOrders;
+        return Collections.unmodifiableList(assignedOrders);
     }
 
     public void addRepairOrder(RepairOrder order) {
@@ -45,10 +46,14 @@ public class Technician {
         }
     }
 
-    public boolean removeRepairOrder(String ticketOrder) {
-        if (ticketOrder == null) {
+    public boolean removeRepairOrder(String ticketCode) {
+        if (ticketCode == null || ticketCode.trim().isEmpty()) {
             return false;
         }
-        return this.assignedOrders.removeIf(order -> ticketOrder.equalsIgnoreCase(order.getTicketCode()));
+        String normalizedCode = ticketCode.trim();
+        return assignedOrders.removeIf(order -> {
+            String assignedCode = order.getTicketCode();
+            return assignedCode != null && normalizedCode.equalsIgnoreCase(assignedCode.trim());
+        });
     }
 }
