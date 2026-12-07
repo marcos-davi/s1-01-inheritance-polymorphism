@@ -17,7 +17,7 @@ public class BasketballNews extends News {
     @Override
     public double calculatePrice() {
         double totalPrice = 250.0;
-        if("Euro league".equalsIgnoreCase(competition)){
+        if("Euroleague".equalsIgnoreCase(competition)){
             totalPrice += 75.0;
         }
         if("Barça".equalsIgnoreCase(club) || "Madrid".equalsIgnoreCase(club)){
@@ -30,9 +30,9 @@ public class BasketballNews extends News {
     @Override
     public int calculateScore() {
         int  totalScore = 4;
-        if("Euro league".equalsIgnoreCase(competition)){
+        if("Euroleague".equalsIgnoreCase(competition)){
             totalScore += 3;
-        }else if("Liga ACB".equalsIgnoreCase(competition)){
+        }else if("ACB".equalsIgnoreCase(competition)){
             totalScore += 2;
         }
         if("Barça".equalsIgnoreCase(club) || "Madrid".equalsIgnoreCase(club)){

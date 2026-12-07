@@ -35,11 +35,11 @@ public class Main {
                     showAllShipmentsByDriver();
                 }
                 case 6 -> {
-                    calculateShipmentTotalCost();
+                    calculateShipmentEstimatedDelivery();
 
                 }
                 case 7 -> {
-                    calculateShipmentEstimatedDelivery();
+                    calculateShipmentTotalCost();
 
                 }
                 case 0 -> {
@@ -181,10 +181,12 @@ public class Main {
     }
 
     private static void calculateShipmentTotalCost() {
+        String licenseId = readLicenseId();
+        if (licenseId == null) return;
         String trackingCode = readTrackingCode();
         if (trackingCode == null) return;
 
-        double cost = manager.calculateShipmentCost(trackingCode);
+        double cost = manager.calculateShipmentCost(licenseId, trackingCode);
         if (cost < 0) {
             System.out.println("Error: Shipment not found.");
         } else {
@@ -193,9 +195,11 @@ public class Main {
     }
 
     private static void calculateShipmentEstimatedDelivery() {
+        String licenseId = readLicenseId();
+        if (licenseId == null) return;
         String trackingCode = readTrackingCode();
         if (trackingCode == null) return;
-        int days = manager.calculateShipmentDays(trackingCode);
+        int days = manager.calculateShipmentDays(licenseId, trackingCode);
         if (days < 0) {
             System.out.println("Error: Shipment not found.");
         } else {
@@ -210,8 +214,8 @@ public class Main {
         System.out.println("3. Assign Shipment");
         System.out.println("4. Remove Shipment");
         System.out.println("5. Show Driver Shipments");
-        System.out.println("6. Calculate Shipment Cost");
-        System.out.println("7. Calculate Shipment Days");
+        System.out.println("6. Calculate Shipment Estimated Delivery (days)");
+        System.out.println("7. Calculate Shipment Total Cost (€)");
         System.out.println("0. Exit");
     }
 

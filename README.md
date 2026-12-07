@@ -23,7 +23,8 @@ s1-01-inheritance-polymorphism/
     │   └── exercise1/   # Phone, Camera, Clock, SmartPhone, Main
     └── level3/
         ├── exercise1/   # Sports Newsroom: Editor, News (+5 subclasses), NewsroomManager, Main
-        └── exercise2/   # Tech Repair Center: Technician, RepairOrder (+5 subclasses), ServiceCenterManager, Main
+        ├── exercise2/   # Tech Repair Center: Technician, RepairOrder (+5 subclasses), ServiceCenterManager, Main
+        └── exercise3/   # Fleet & Logistics: Driver, Shipment (+5 subclasses), LogisticsManager, Main
 ```
 
 ## Level 1 - Inheritance and JVM Memory
@@ -111,6 +112,16 @@ Menu: 1 Register technician, 2 Remove technician, 3 Assign repair order, 4 Remov
 
 Example: Apple smartphone with a `Screen` repair costs 200 € (80 + 50 + 70) and has 12 months of warranty (6 + 6).
 
+### Exercise 3 - Fleet & Logistics (`level3.exercise3`)
+
+Classes: `Driver`, abstract `Shipment`, `StandardParcel`, `ExpressEnvelope`, `RefrigeratedCargo`, `HeavyPallet`, `VehicleTransport`, `LogisticsManager`, `Main`.
+
+- `Driver` owns its assigned shipments and exposes a read-only list.
+- `LogisticsManager` registers drivers, assigns shipments with fleet-wide unique tracking codes, and calculates cost or delivery days by driver license and tracking code.
+- Shipment cost and delivery estimates are calculated by each shipment subtype.
+
+Menu: 1 Register driver, 2 Remove driver, 3 Assign shipment, 4 Remove shipment, 5 Show shipments by driver, 6 Calculate estimated delivery, 7 Calculate total cost, 0 Exit.
+
 ## Running the Project
 
 ```bash
@@ -120,6 +131,7 @@ javac -d out $(find src/main/java -name "*.java")
 # Run any exercise
 java -cp out level3.exercise1.Main
 java -cp out level3.exercise2.Main
+java -cp out level3.exercise3.Main
 ```
 
 Or open the project in IntelliJ IDEA as a Maven project and run the `Main` class of the desired package.

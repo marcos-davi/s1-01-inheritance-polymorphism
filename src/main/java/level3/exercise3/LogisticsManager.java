@@ -79,32 +79,22 @@ public class LogisticsManager {
         return null;
     }
 
-    public double calculateShipmentCost(String trackingCode) {
-        if (trackingCode == null) {
+    public double calculateShipmentCost(String licenseId, String trackingCode) {
+        Driver driver = findDriverById(licenseId);
+        if (driver == null || isBlank(trackingCode)) {
             return COST_NOT_FOUND;
         }
-        for (Driver driver : drivers) {
-            for (Shipment shipment : driver.getAssignedShipments()) {
-                if (shipment.getTrackingCode().equalsIgnoreCase(trackingCode)) {
-                    return shipment.getShippingCost();
-                }
-            }
-        }
-        return COST_NOT_FOUND;
+        Shipment shipment = findShipmentByCode(driver, trackingCode);
+        return shipment == null ? COST_NOT_FOUND : shipment.getShippingCost();
     }
 
-    public int calculateShipmentDays(String trackingCode) {
-        if (trackingCode == null) {
+    public int calculateShipmentDays(String licenseId, String trackingCode) {
+        Driver driver = findDriverById(licenseId);
+        if (driver == null || isBlank(trackingCode)) {
             return DAYS_NOT_FOUND;
         }
-        for (Driver driver : drivers) {
-            for (Shipment shipment : driver.getAssignedShipments()) {
-                if (shipment.getTrackingCode().equalsIgnoreCase(trackingCode)) {
-                    return shipment.getEstimatedDays();
-                }
-            }
-        }
-        return DAYS_NOT_FOUND;
+        Shipment shipment = findShipmentByCode(driver, trackingCode);
+        return shipment == null ? DAYS_NOT_FOUND : shipment.getEstimatedDays();
     }
 
     public boolean hasDriver(String licenseId) {
