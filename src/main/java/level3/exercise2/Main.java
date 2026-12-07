@@ -102,11 +102,6 @@ public class Main {
     private static void handleAssignRepairOrderTechnician(Scanner scanner, ServiceCenterManager manager) {
         String employeeId = readEmployeeId(scanner);
         if (employeeId == null) return;
-        if (!manager.hasTechnician(employeeId)) {
-            System.out.println("Error: There is no Employee with this id.");
-            return;
-        }
-
         System.out.println("1. Smartphone Repair");
         System.out.println("2. Laptop Repair");
         System.out.println("3. Console Repair");
@@ -114,6 +109,7 @@ public class Main {
         System.out.println("5. Tablet Repair");
         int option = readInt(scanner, "Choose a repair type: ");
         if (option < 1 || option > 5) {
+            System.out.println("Invalid repair type. Please choose between 1 and 5.");
             return;
         }
 
@@ -161,7 +157,7 @@ public class Main {
         if (manager.assignOrderToTechnician(employeeId, order)) {
             System.out.println("Repair order assigned successfully.");
         } else {
-            System.out.println("Error: Ticket code already exists.");
+            System.out.println("Error: Could not assign the order. Check that the technician exists and the ticket code is not already in use.");
         }
     }
 
@@ -200,13 +196,14 @@ public class Main {
     }
 
     private static String readRequiredInput(Scanner scanner, String prompt, String fieldName) {
-        System.out.println(prompt);
-        String value = scanner.nextLine().trim();
-        if (value.isEmpty()) {
-            System.out.println("Error: " + fieldName + " cannot be empty.");
-            return null;
+        while (true) {
+            System.out.println(prompt);
+            String value = scanner.nextLine().trim();
+            if (!value.isEmpty()) {
+                return value;
+            }
+            System.out.println("Error: " + fieldName + " cannot be empty. Please try again.");
         }
-        return value;
     }
 
     private static void printMenu() {

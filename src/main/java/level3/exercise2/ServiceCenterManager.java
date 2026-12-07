@@ -113,7 +113,4 @@ public class ServiceCenterManager {
         return value == null || value.trim().isEmpty();
     }
 
-    public boolean hasTechnician(String employeeId) {
-        return findTechnicianById(employeeId) != null;
-    }
 }
