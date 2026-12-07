@@ -13,11 +13,15 @@ public class NewsroomManager {
 
 
     public boolean addEditor(String name, String dni) {
-        if (findEditorByDni(dni) != null) {
+        if (isBlank(name) || isBlank(dni)) {
             return false;
         }
-        Editor newEditor = new Editor(name, dni);
-        this.editors.add(newEditor);
+        String normalizedName = name.trim();
+        String normalizedDni = dni.trim();
+        if (findEditorByDni(normalizedDni) != null) {
+            return false;
+        }
+        editors.add(new Editor(normalizedName, normalizedDni));
         return true;
     }
 
@@ -43,13 +47,12 @@ public class NewsroomManager {
      */
 
     public boolean assignNewsToEditor(String dni, News news) {
-        Editor editorNews = findEditorByDni(dni);
-        if (news == null || editorNews == null) {
+        Editor editor = findEditorByDni(dni);
+        if (editor == null || news == null || isBlank(news.getHeadline())) {
             return false;
-        } else {
-            editorNews.addNews(news);
-            return true;
         }
+        editor.addNews(news);
+        return true;
     }
 
     public boolean removeNewsFromEditor(String dni, String headline) {
@@ -70,8 +73,13 @@ public class NewsroomManager {
     }
 
     private Editor findEditorByDni(String dni) {
+        if (isBlank(dni)) {
+            return null;
+        }
+        String normalizedDni = dni.trim();
         for (Editor editor : editors) {
-            if (editor.getDni().equalsIgnoreCase(dni)) {
+            String storedDni = editor.getDni();
+            if (storedDni != null && normalizedDni.equalsIgnoreCase(storedDni.trim())) {
                 return editor;
             }
         }
@@ -103,11 +111,14 @@ public class NewsroomManager {
     }
 
     private News findNewsByHeadline(Editor editor, String headline) {
-        if(editor == null || headline == null){
+        if (editor == null || isBlank(headline)) {
             return null;
         }
+        String normalizedHeadline = headline.trim();
         for (News news : editor.getNewsList()) {
-            if (news.getHeadline().equalsIgnoreCase(headline)) {
+            String storedHeadline = news.getHeadline();
+            if (storedHeadline != null
+                    && normalizedHeadline.equalsIgnoreCase(storedHeadline.trim())) {
                 return news;
             }
         }
@@ -115,4 +126,7 @@ public class NewsroomManager {
     }
 
 
+    private boolean isBlank(String value) {
+        return value == null || value.trim().isEmpty();
+    }
 }

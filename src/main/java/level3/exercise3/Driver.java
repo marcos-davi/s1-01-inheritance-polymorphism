@@ -26,21 +26,27 @@ public class Driver {
         return Collections.unmodifiableList(assignedShipments);
     }
 
-    public boolean addShipment(Shipment shipment) {
-        if (shipment == null) {
-            return false;
+    public void addShipment(Shipment shipment) {
+        if (shipment == null || shipment.getTrackingCode() == null
+                || shipment.getTrackingCode().trim().isEmpty()) {
+            return;
         }
-        for (Shipment shipmentExists : assignedShipments) {
-            if (shipmentExists.getTrackingCode().equalsIgnoreCase(shipment.getTrackingCode())) {
-                return false;
+        String trackingCode = shipment.getTrackingCode().trim();
+        for (Shipment assigned : assignedShipments) {
+            String assignedCode = assigned.getTrackingCode();
+            if (assignedCode != null && trackingCode.equalsIgnoreCase(assignedCode.trim())) {
+                return;
             }
         }
-        return assignedShipments.add(shipment);
+        assignedShipments.add(shipment);
     }
-    public boolean removeShipment(String trackingCode){
-        if(trackingCode == null){
+
+    public boolean removeShipment(String trackingCode) {
+        if (trackingCode == null || trackingCode.trim().isEmpty()) {
             return false;
         }
-        return assignedShipments.removeIf(shipment -> shipment.getTrackingCode().equalsIgnoreCase(trackingCode));
+        String normalizedCode = trackingCode.trim();
+        return assignedShipments.removeIf(shipment -> shipment.getTrackingCode() != null
+                && normalizedCode.equalsIgnoreCase(shipment.getTrackingCode().trim()));
     }
 }

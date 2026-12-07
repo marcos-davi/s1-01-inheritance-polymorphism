@@ -5,6 +5,7 @@ public class StandardParcel extends Shipment{
     private final boolean isFragile;
     private static final double BASE_COST = 12.0;
     private static final double INTERNATIONAL_SURCHARGE_COST = 8.0;
+    private static final double FRAGILE_SURCHARGE_COST = 5.0;
     private static final int BASE_DAYS = 3;
     private static final int INTERNATIONAL_SURCHARGE_DAYS= 4;
 
@@ -31,7 +32,7 @@ public class StandardParcel extends Shipment{
             totalCost += INTERNATIONAL_SURCHARGE_COST;
         }
         if(isFragile){
-            totalCost += 5.0;
+            totalCost += FRAGILE_SURCHARGE_COST;
         }
         return totalCost;
     }

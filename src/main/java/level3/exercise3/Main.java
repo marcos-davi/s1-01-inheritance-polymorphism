@@ -6,6 +6,7 @@ import java.util.Scanner;
 public class Main {
     private static final Scanner scanner = new Scanner(System.in);
     private static final LogisticsManager manager = new LogisticsManager();
+    private static boolean inputEnded;
 
     public static void main(String[] args) {
         int option;
@@ -47,7 +48,7 @@ public class Main {
                 }
                 default -> System.out.println("Invalid option. Please choose between 0 and 7.");
             }
-        } while (!exit);
+        } while (!exit && !inputEnded);
         scanner.close();
     }
 
@@ -106,6 +107,7 @@ public class Main {
                 String zone = readRequiredInput("Enter the zone: ", "zone");
                 if (zone == null) return;
                 boolean isFragile = readBoolean("Is the parcel fragile?");
+                if (inputEnded) return;
                 shipment = new StandardParcel(trackingCode, zone, isFragile);
             }
 
@@ -113,12 +115,14 @@ public class Main {
                 String city = readRequiredInput("Enter the city: ", "city");
                 if (city == null) return;
                 boolean urgentMorning = readBoolean("Is urgent morning delivery required?");
+                if (inputEnded) return;
                 shipment = new ExpressEnvelope(trackingCode, city, urgentMorning);
             }
             case 3 -> {
                 String cargoType = readRequiredInput("Enter the cargo type (General/Pharma): ", "Cargo type");
                 if (cargoType == null) return;
                 boolean deepFreezer = readBoolean("Does it require deep freeze?");
+                if (inputEnded) return;
                 shipment = new RefrigeratedCargo(trackingCode, cargoType, deepFreezer);
 
             }
@@ -132,6 +136,7 @@ public class Main {
                 String vehicleType = readRequiredInput("Enter the vehicle type: ", "Vehicle type");
                 if (vehicleType == null) return;
                 boolean enclosedTrailer = readBoolean("Does it require an enclosed trailer?");
+                if (inputEnded) return;
                 shipment = new VehicleTransport(trackingCode, vehicleType, enclosedTrailer);
             }
 
@@ -222,7 +227,12 @@ public class Main {
     private static int readInt(String prompt) {
         while (true) {
             System.out.println(prompt);
-            String input = Main.scanner.nextLine().trim();
+            if (!scanner.hasNextLine()) {
+                inputEnded = true;
+                System.out.println("No more input. Exiting the program...");
+                return 0;
+            }
+            String input = scanner.nextLine().trim();
             try {
                 return Integer.parseInt(input);
             } catch (NumberFormatException e) {
@@ -232,13 +242,19 @@ public class Main {
     }
 
     private static String readRequiredInput(String prompt, String fieldName) {
-        System.out.println(prompt);
-        String value = scanner.nextLine().trim();
-        if (value.isEmpty()) {
-            System.out.println("Error: " + fieldName + " cannot be empty.");
-            return null;
+        while (true) {
+            System.out.println(prompt);
+            if (!scanner.hasNextLine()) {
+                inputEnded = true;
+                System.out.println("No more input. Exiting the program...");
+                return null;
+            }
+            String value = scanner.nextLine().trim();
+            if (!value.isEmpty()) {
+                return value;
+            }
+            System.out.println("Error: " + fieldName + " cannot be empty. Please try again.");
         }
-        return value;
     }
 
     private static String readLicenseId() {
@@ -252,6 +268,11 @@ public class Main {
     private static boolean readBoolean(String prompt) {
         while (true) {
             System.out.println(prompt + " (yes/no): ");
+            if (!scanner.hasNextLine()) {
+                inputEnded = true;
+                System.out.println("No more input. Exiting the program...");
+                return false;
+            }
             String input = scanner.nextLine().trim();
             if ("yes".equalsIgnoreCase(input) || "y".equalsIgnoreCase(input)) return true;
             if ("no".equalsIgnoreCase(input) || "n".equalsIgnoreCase(input)) return false;

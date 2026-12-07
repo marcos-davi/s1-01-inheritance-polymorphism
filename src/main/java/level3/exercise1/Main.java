@@ -6,7 +6,7 @@ import java.util.Scanner;
 
 public class Main {
 
-    static void main(String[] args) {
+    public static void main(String[] args) {
         Scanner scanner = new Scanner(System.in);
         NewsroomManager manager = new NewsroomManager();
         int option;

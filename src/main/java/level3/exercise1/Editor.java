@@ -1,6 +1,7 @@
 package level3.exercise1;
 
 import java.util.ArrayList;
+import java.util.Collections;
 import java.util.List;
 
 public class Editor {
@@ -26,7 +27,7 @@ public class Editor {
 
 
     public List<News> getNewsList() {
-        return newsList;
+        return Collections.unmodifiableList(newsList);
     }
 
     public void addNews(News news) {
@@ -36,9 +37,11 @@ public class Editor {
     }
 
     public boolean removeNews(String headline) {
-        if (headline == null) {
+        if (headline == null || headline.trim().isEmpty()) {
             return false;
         }
-        return this.newsList.removeIf(news -> headline.equalsIgnoreCase(news.getHeadline()));
+        String normalizedHeadline = headline.trim();
+        return newsList.removeIf(news -> news.getHeadline() != null
+                && normalizedHeadline.equalsIgnoreCase(news.getHeadline().trim()));
     }
 }

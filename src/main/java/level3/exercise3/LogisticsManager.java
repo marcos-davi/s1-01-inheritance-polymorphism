@@ -14,21 +14,17 @@ public class LogisticsManager {
         if (isBlank(name) || isBlank(licenseId)) {
             return false;
         }
-        for (Driver driveExists : drivers) {
-            if (driveExists.getLicenseId().equalsIgnoreCase(licenseId)) {
-                return false;
-            }
+        String normalizedLicenseId = licenseId.trim();
+        if (findDriverById(normalizedLicenseId) != null) {
+            return false;
         }
-        Driver driveExists = new Driver(name.trim(), licenseId.trim());
-        return drivers.add(driveExists);
-
+        drivers.add(new Driver(name.trim(), normalizedLicenseId));
+        return true;
     }
 
     public boolean removeDriver(String licenseId) {
-        if (licenseId == null) {
-            return false;
-        }
-        return drivers.removeIf(driver -> driver.getLicenseId().equalsIgnoreCase(licenseId));
+        Driver driver = findDriverById(licenseId);
+        return driver != null && drivers.remove(driver);
     }
 
     public boolean assignShipmentToDriver(String licenseId, Shipment shipment) {
@@ -54,29 +50,13 @@ public class LogisticsManager {
     }
 
     public boolean removeShipmentFromDriver(String licenseId, String trackingCode) {
-        if (licenseId == null || trackingCode == null) {
-            return false;
-        }
-        for (Driver driver : drivers) {
-            if (driver.getLicenseId().equalsIgnoreCase(licenseId)) {
-                return driver.removeShipment(trackingCode);
-            }
-        }
-        return false;
+        Driver driver = findDriverById(licenseId);
+        return driver != null && driver.removeShipment(trackingCode);
     }
 
     public List<Shipment> getShipmentsByDriver(String licenseId) {
-        if (licenseId == null) {
-            return null;
-        }
-
-        for (Driver driver : drivers) {
-            if (driver.getLicenseId().equalsIgnoreCase(licenseId)) {
-                return driver.getAssignedShipments();
-            }
-        }
-
-        return null;
+        Driver driver = findDriverById(licenseId);
+        return driver == null ? null : driver.getAssignedShipments();
     }
 
     public double calculateShipmentCost(String licenseId, String trackingCode) {
@@ -98,15 +78,7 @@ public class LogisticsManager {
     }
 
     public boolean hasDriver(String licenseId) {
-        if (licenseId == null) {
-            return false;
-        }
-        for (Driver driverHas : drivers) {
-            if (driverHas.getLicenseId().equalsIgnoreCase(licenseId)) {
-                return true;
-            }
-        }
-        return false;
+        return findDriverById(licenseId) != null;
     }
 
     private Driver findDriverById(String licenseId) {

@@ -4,7 +4,8 @@ public class VehicleTransport extends Shipment{
     private final String vehicleType;
     private final boolean enclosedTrailer;
     private static final double BASE_COST = 250.0;
-    private static final double LUXURY_ENCLOSED_TRAILER_SURCHARGE_COST= 60.0;
+    private static final double LUXURY_SURCHARGE_COST = 90.0;
+    private static final double ENCLOSED_TRAILER_SURCHARGE_COST = 60.0;
     private static final int BASE_DAYS = 5;
     private static final int LUXURY_ENCLOSED_TRAILER_SURCHARGE_DAYS = 1;
 
@@ -28,10 +29,10 @@ public class VehicleTransport extends Shipment{
     public double calculateShippingCost() {
         double totalCost = BASE_COST;
         if("Luxury".equalsIgnoreCase(vehicleType)){
-            totalCost += LUXURY_ENCLOSED_TRAILER_SURCHARGE_COST;
+            totalCost += LUXURY_SURCHARGE_COST;
         }
         if(enclosedTrailer){
-            totalCost += LUXURY_ENCLOSED_TRAILER_SURCHARGE_COST;
+            totalCost += ENCLOSED_TRAILER_SURCHARGE_COST;
         }
         return totalCost;
     }

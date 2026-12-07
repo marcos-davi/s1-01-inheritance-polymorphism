@@ -5,6 +5,7 @@ public class RefrigeratedCargo extends Shipment {
     private final boolean deepFreeze;
     private static final double BASE_COST = 95.0;
     private static final double PHARMA_SURCHARGE = 40.0;
+    private static final double DEEP_FREEZE_SURCHARGE_COST = 25.0;
     private static final int BASE_DAYS = 2;
     private static final int DEEP_FREEZE_SURCHARGE = 1;
 
@@ -32,7 +33,7 @@ public class RefrigeratedCargo extends Shipment {
             totalCost += PHARMA_SURCHARGE;
         }
         if (deepFreeze) {
-            totalCost += 25.0;
+            totalCost += DEEP_FREEZE_SURCHARGE_COST;
         }
         return totalCost;
     }
